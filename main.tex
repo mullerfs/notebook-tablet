@@ -1,0 +1,439 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\usepackage[brazilian]{babel}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{pgffor}
+
+\usetikzlibrary{calc,rounded corners}
+
+% ─── Margens absolutamente mínimas ───────────────────────────────────────────
+\geometry{
+  a4paper,
+  includeheadfoot,
+  top=0.28cm, bottom=0.28cm,
+  left=0.32cm, right=0.32cm,
+  headheight=9pt, headsep=3pt, footskip=5pt
+}
+
+\newlength{\contentheight}
+\AtBeginDocument{%
+  \setlength{\contentheight}{\dimexpr\textheight-\headheight-\headsep\relax}%
+}
+
+% ─── Cores ───────────────────────────────────────────────────────────────────
+\definecolor{cred}{RGB}{179,27,27}
+\definecolor{cgray}{RGB}{210,210,210}
+\definecolor{cbg}{RGB}{250,250,250}
+\definecolor{cdark}{RGB}{60,60,60}
+\definecolor{cblue}{RGB}{25,70,150}
+\definecolor{cline}{RGB}{195,195,195}
+\definecolor{cchinesefaint}{RGB}{235,210,210}
+\definecolor{cchinesegrid}{RGB}{175,155,155}
+\definecolor{ccream}{RGB}{245,240,230}
+\definecolor{crowA}{RGB}{238,232,220}
+\definecolor{crowB}{RGB}{251,247,242}
+\definecolor{cgold}{RGB}{155,125,70}
+\definecolor{ctitle}{RGB}{35,30,25}
+
+% ─── Hyperref ────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=cblue,
+  pdfauthor={Müller Fernandes},
+  pdftitle={Notebook de Estudos},
+  bookmarksnumbered=true
+}
+
+% ─── Estilos de página ────────────────────────────────────────────────────────
+\fancypagestyle{notepage}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyhead[R]{\tiny\textcolor{cgray}{\thepage}}
+}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{empty}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  HEADER DAS PÁGINAS DE CONTEÚDO
+%  Uma linha só: [← Sumário]  Tópico: ___________  Data: ________
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\drawheader}{%
+  \pgfmathsetmacro{\Hh}{0.72}%
+  % fundo do header
+  \fill[cbg] (0,{-\Hh}) rectangle (\TW,0);%
+  \draw[cred, line width=0.4pt] (0,{-\Hh}) -- (\TW,{-\Hh});%
+  % botão ← Sumário
+  \node[
+    inner sep=2.5pt,
+    fill=cred!10,
+    rounded corners=2pt,
+    anchor=west,
+    font=\fontsize{6.5}{7}\selectfont,
+    text=cred
+  ] at (0.12,{-\Hh/2}) {\hyperlink{toc}{$\leftarrow$ Sumário}};%
+  % Tópico
+  \node[anchor=west, font=\fontsize{7}{8}\selectfont\bfseries, text=cred]
+    at (2.10,{-\Hh/2}) {Tópico:};%
+  \draw[cline, line width=0.35pt]
+    (3.05,{-\Hh/2+0.10}) -- ({0.56*\TW},{-\Hh/2+0.10});%
+  % Data
+  \node[anchor=west, font=\fontsize{7}{8}\selectfont\bfseries, text=cdark]
+    at ({0.58*\TW},{-\Hh/2}) {Data:};%
+  \draw[cline, line width=0.35pt]
+    ({0.58*\TW+0.85},{-\Hh/2+0.10}) -- ({\TW-0.10},{-\Hh/2+0.10});%
+  % número da página (direita)
+  \node[anchor=east, font=\fontsize{6}{7}\selectfont, text=cgray]
+    at ({\TW-0.08},{-\Hh/2}) {\thepage};%
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SUMÁRIO — 11 entradas
+%  Linha inteira clicável + botão gold visível na direita
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\tocpage}{%
+  \newpage\thispagestyle{empty}%
+  \phantomsection\hypertarget{toc}{}%
+  \vspace*{-\headheight}\vspace*{-\headsep}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\textheight/1cm}
+
+    \fill[ccream] (0,0) rectangle (\TW,{-\TH});
+
+    % título
+    \node[anchor=north west,
+          font=\fontsize{20}{24}\selectfont\bfseries, text=ctitle]
+      at (0.55,{-0.40}) {Conteúdo};
+    \draw[cgold, line width=0.5pt]
+      (0.55,{-1.15}) -- ({\TW-0.55},{-1.15});
+
+    % parâmetros das linhas
+    \pgfmathsetmacro{\Ytop}{1.40}
+    \pgfmathsetmacro{\Rowh}{(\TH-\Ytop-0.30)/11}
+    \pgfmathsetmacro{\Circr}{0.30}
+    \pgfmathsetmacro{\CircX}{0.55+\Circr}
+    \pgfmathsetmacro{\BtnW}{0.88}   % largura do botão seta
+    \pgfmathsetmacro{\BtnH}{\Rowh*0.56}
+    \pgfmathsetmacro{\BtnX}{\TW-\BtnW-0.22}
+    \pgfmathsetmacro{\BarX}{\CircX+\Circr+0.22}
+    \pgfmathsetmacro{\BarW}{\BtnX-\BarX-0.15}
+
+    \foreach \n in {1,...,11}{
+      \pgfmathsetmacro{\YC}{-\Ytop - (\n-0.5)*\Rowh}
+      \pgfmathsetmacro{\Ytoprow}{\YC + \Rowh/2}
+      \pgfmathsetmacro{\Ybotrow}{\YC - \Rowh/2}
+
+      % faixa alternada
+      \pgfmathparse{int(mod(\n,2))}
+      \ifnum\pgfmathresult=1
+        \fill[crowA] (0,{\Ytoprow}) rectangle (\TW,{\Ybotrow});
+      \else
+        \fill[crowB] (0,{\Ytoprow}) rectangle (\TW,{\Ybotrow});
+      \fi
+
+      % círculo do número
+      \draw[cgold, line width=0.50pt] (\CircX,\YC) circle (\Circr);
+      \node[font=\fontsize{7}{8}\selectfont, text=ctitle]
+        at (\CircX,\YC) {\ifnum\n<10 0\fi\n};
+
+      % linha de escrita (sem placeholder)
+      \draw[cline!70, line width=0.30pt]
+        ({\BarX},{\YC-0.12}) -- ({\BarX+\BarW},{\YC-0.12});
+
+      % ── botão seta: retângulo arredondado gold, inteiro clicável ──────────
+      \fill[cgold, rounded corners=3.5pt]
+        ({\BtnX},{\YC-\BtnH/2}) rectangle ({\BtnX+\BtnW},{\YC+\BtnH/2});
+      \node[inner sep=0pt, anchor=center,
+            font=\fontsize{15}{15}\selectfont\bfseries, text=white]
+        at ({\BtnX+\BtnW/2},\YC) {%
+          \hyperlink{sec\n}{%
+            \makebox[\BtnW cm][c]{%
+              \vphantom{Ag}\rule{0pt}{\BtnH cm}%
+              $\rightarrow$%
+            }%
+          }%
+        };
+
+      % ── área clicável invisível sobre a linha inteira ─────────────────────
+      \node[inner sep=0pt, outer sep=0pt, anchor=west] at (0,\YC) {%
+        \hyperlink{sec\n}{%
+          \makebox[\TW cm][l]{%
+            \rule{0pt}{\Rowh cm}%
+          }%
+        }%
+      };
+    }
+
+    % separadores entre faixas
+    \foreach \n in {1,...,10}{
+      \pgfmathsetmacro{\Ydiv}{-\Ytop - \n*\Rowh}
+      \draw[ccream, line width=0.6pt] (0,\Ydiv) -- (\TW,\Ydiv);
+    }
+
+    \draw[cgold!35, line width=0.25pt] (0,0) rectangle (\TW,{-\TH});
+  \end{tikzpicture}%
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  CAPA DE SEÇÃO (1..10)
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\sectioncover}[1]{%
+  \newpage\thispagestyle{empty}%
+  \phantomsection\hypertarget{sec#1}{}%
+  \vspace*{-\headheight}\vspace*{-\headsep}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\textheight/1cm}
+
+    \fill[white]  (0,0) rectangle (\TW,{-\TH});
+    \fill[cred]   (0,0) rectangle (\TW,{-\TH*0.40});
+
+    \node[font=\fontsize{80}{88}\selectfont\bfseries, text=white]
+      at ({\TW/2},{-\TH*0.17}) {#1};
+    \node[font=\large, text=white!65!cred]
+      at ({\TW/2},{-\TH*0.33}) {Seção};
+
+    % linha para o título (para escrever com S Pen)
+    \draw[cline, line width=0.5pt]
+      ({\TW*0.10},{-\TH*0.50}) -- ({\TW*0.90},{-\TH*0.50});
+
+    % botão ← Sumário
+    \node[
+      inner sep=4pt,
+      fill=cred!12,
+      rounded corners=3pt,
+      anchor=south west,
+      font=\small,
+      text=cblue
+    ] at (0.40,{-\TH+0.35})
+      {\hyperlink{toc}{$\leftarrow$ Sumário}};
+
+    \node[anchor=south east, font=\tiny, text=cgray]
+      at ({\TW-0.30},{-\TH+0.35}) {\thepage};
+
+    \draw[cgray!50, line width=0.22pt] (0,0) rectangle (\TW,{-\TH});
+  \end{tikzpicture}%
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  CAPA DE TEMPLATES (seção 11)
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\templatescover}{%
+  \newpage\thispagestyle{empty}%
+  \phantomsection\hypertarget{sec11}{}%
+  \vspace*{-\headheight}\vspace*{-\headsep}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\textheight/1cm}
+
+    \fill[white] (0,0) rectangle (\TW,{-\TH});
+    \fill[cred]  (0,0) rectangle (\TW,{-\TH*0.40});
+
+    \node[font=\fontsize{38}{44}\selectfont\bfseries, text=white]
+      at ({\TW/2},{-\TH*0.17}) {Modelos};
+    \node[font=\large, text=white!65!cred]
+      at ({\TW/2},{-\TH*0.33}) {Páginas de exemplo};
+
+    \node[
+      inner sep=4pt, fill=cred!12, rounded corners=3pt,
+      anchor=south west, font=\small, text=cblue
+    ] at (0.40,{-\TH+0.35})
+      {\hyperlink{toc}{$\leftarrow$ Sumário}};
+
+    \node[anchor=south east, font=\tiny, text=cgray]
+      at ({\TW-0.30},{-\TH+0.35}) {\thepage};
+
+    \draw[cgray!50, line width=0.22pt] (0,0) rectangle (\TW,{-\TH});
+  \end{tikzpicture}%
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PÁGINA PAUTADA
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\linedpage}{%
+  \newpage\thispagestyle{notepage}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\contentheight/1cm}
+    \pgfmathsetmacro{\Hh}{0.72}
+    \pgfmathsetmacro{\Hbody}{\TH-\Hh}
+    \pgfmathsetmacro{\LS}{0.72}
+    \pgfmathtruncatemacro{\NL}{int(\Hbody/\LS)-1}
+
+    \fill[white] (0,0) rectangle (\TW,{-\TH});
+    \drawheader
+
+    % margem lateral
+    \draw[cred!40, line width=0.4pt] (1.70,{-\Hh}) -- (1.70,{-\TH});
+
+    \foreach \i in {1,...,\NL}{
+      \draw[cline, line width=0.28pt]
+        (0,{-\Hh-\i*\LS}) -- (\TW,{-\Hh-\i*\LS});
+    }
+    \draw[cgray!50, line width=0.22pt] (0,0) rectangle (\TW,{-\TH});
+  \end{tikzpicture}%
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PÁGINA CORNELL
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\cornellpage}{%
+  \newpage\thispagestyle{notepage}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\contentheight/1cm}
+    \pgfmathsetmacro{\Hh}{0.72}
+    \pgfmathsetmacro{\Hbody}{\TH-\Hh}
+    \pgfmathsetmacro{\Wcue}{0.30*\TW}
+    \pgfmathsetmacro{\LS}{0.72}
+    \pgfmathtruncatemacro{\Nlines}{int(\Hbody/\LS)}
+
+    \fill[white] (0,0) rectangle (\TW,{-\TH});
+    \drawheader
+
+    \foreach \i in {1,...,\Nlines}{
+      \draw[cline, line width=0.25pt]
+        (0,{-\Hh-\i*\LS}) -- (\TW,{-\Hh-\i*\LS});
+    }
+
+    \draw[cred, line width=0.6pt]
+      (\Wcue,{-\Hh}) -- (\Wcue,{-\TH});
+
+    % labels das colunas (minimalistas)
+    \node[anchor=north west, font=\fontsize{6}{7}\selectfont\itshape, text=cgray]
+      at (0.08,{-\Hh-0.04}) {palavras-chave};
+    \node[anchor=north west, font=\fontsize{6}{7}\selectfont\itshape, text=cgray]
+      at ({\Wcue+0.08},{-\Hh-0.04}) {anotações};
+
+    \draw[cgray!50, line width=0.22pt] (0,0) rectangle (\TW,{-\TH});
+  \end{tikzpicture}%
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PÁGINA EM BRANCO
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\blankpage}{%
+  \newpage\thispagestyle{notepage}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\contentheight/1cm}
+
+    \fill[white] (0,0) rectangle (\TW,{-\TH});
+    \drawheader
+    \draw[cgray!50, line width=0.22pt] (0,0) rectangle (\TW,{-\TH});
+  \end{tikzpicture}%
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PÁGINA QUADRICULADA 田字格
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\chinesegridpage}{%
+  \newpage\thispagestyle{notepage}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\contentheight/1cm}
+    \pgfmathsetmacro{\Hh}{0.72}
+    \pgfmathsetmacro{\Hbody}{\TH-\Hh}
+    \pgfmathsetmacro{\CS}{1.38}
+
+    \pgfmathtruncatemacro{\NC}{int(\TW/\CS)}
+    \pgfmathtruncatemacro{\NR}{int(\Hbody/\CS)}
+    \pgfmathsetmacro{\OX}{(\TW-\NC*\CS)/2}
+    \pgfmathsetmacro{\OY}{(\Hbody-\NR*\CS)/2}
+
+    \fill[white] (0,0) rectangle (\TW,{-\TH});
+    \drawheader
+
+    \foreach \col in {0,...,\the\numexpr\NC-1\relax}{
+      \foreach \row in {0,...,\the\numexpr\NR-1\relax}{
+        \pgfmathsetmacro{\X}{\OX + \col*\CS}
+        \pgfmathsetmacro{\Y}{-\Hh-\OY-\row*\CS}
+
+        \draw[cchinesegrid, line width=0.40pt]
+          (\X,\Y) rectangle ({\X+\CS},{\Y-\CS});
+        \draw[cchinesefaint, line width=0.28pt, dash pattern=on 1.8pt off 1.8pt]
+          (\X,{\Y-\CS/2}) -- ({\X+\CS},{\Y-\CS/2});
+        \draw[cchinesefaint, line width=0.28pt, dash pattern=on 1.8pt off 1.8pt]
+          ({\X+\CS/2},\Y) -- ({\X+\CS/2},{\Y-\CS});
+      }
+    }
+
+    % label 田字格 discreto
+    \node[anchor=north east, font=\fontsize{6}{7}\selectfont, text=cgray!70]
+      at ({\TW-0.06},{-\Hh-0.04}) {田字格};
+
+    \draw[cgray!50, line width=0.22pt] (0,0) rectangle (\TW,{-\TH});
+  \end{tikzpicture}%
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SEQUÊNCIA POR SEÇÃO
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\sectionpages}{%
+  \linedpage\cornellpage\blankpage\chinesegridpage
+}
+
+% ─── DOCUMENTO ───────────────────────────────────────────────────────────────
+\begin{document}
+
+% ── Capa ─────────────────────────────────────────────────────────────────────
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[cdark]
+    (current page.north west) rectangle (current page.south east);
+  \fill[cred]
+    ([yshift=-1.8cm]current page.north west) --
+    ([yshift=-5.8cm]current page.north west) --
+    (current page.north east) --
+    ([yshift=-2.8cm]current page.north east) -- cycle;
+  \fill[cred!80!black]
+    ([yshift=2.2cm]current page.south west)
+    rectangle (current page.south east);
+  \draw[cred!35, line width=0.5pt]
+    ([xshift=2.5cm, yshift=-6.8cm]current page.north west) --
+    ([xshift=-2.5cm,yshift=-6.8cm]current page.north east);
+\end{tikzpicture}
+\vspace*{1.8cm}
+\begin{center}
+  {\fontsize{27}{33}\selectfont\bfseries\color{white}Notebook de Estudos}\\[0.35cm]
+  {\large\color{cred!55}\itshape Pautada · Cornell · Branco · 田字格}\\[4.6cm]
+  {\LARGE\bfseries\color{white}Müller Fernandes}\\[0.45cm]
+  {\large\color{cgray}\the\year}\\[0.9cm]
+  \textcolor{cred!45}{\rule{9cm}{0.7pt}}\\[0.45cm]
+  {\small\color{cgray}\itshape 11 Seções · 4 Modelos · S Pen Ready}
+\end{center}
+
+% ── Sumário ───────────────────────────────────────────────────────────────────
+\tocpage
+
+% ── Seções 1–10 ───────────────────────────────────────────────────────────────
+\sectioncover{1}\sectionpages
+\sectioncover{2}\sectionpages
+\sectioncover{3}\sectionpages
+\sectioncover{4}\sectionpages
+\sectioncover{5}\sectionpages
+\sectioncover{6}\sectionpages
+\sectioncover{7}\sectionpages
+\sectioncover{8}\sectionpages
+\sectioncover{9}\sectionpages
+\sectioncover{10}\sectionpages
+
+% ── Seção 11: Modelos ─────────────────────────────────────────────────────────
+\templatescover
+\linedpage\cornellpage\blankpage\chinesegridpage
+
+\end{document}
