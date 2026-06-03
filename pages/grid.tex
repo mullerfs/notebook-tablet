@@ -1,0 +1,53 @@
+\newcommand{\chinesegridpage}{%
+  \newpage\thispagestyle{notepage}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\contentheight/1cm}
+    \pgfmathsetmacro{\M}{0.18}
+    \pgfmathsetmacro{\Hh}{0.72}
+    \pgfmathsetmacro{\CS}{1.38}
+
+    \fill[cdark] (0,0) rectangle (\TW,{-\TH});
+    \fill[white] (\M,{-\M}) rectangle ({\TW-\M},{-\TH+\M});
+
+    \begin{scope}[shift={(\M,-\M)}]
+      \pgfmathsetmacro{\TW}{\TW-2*\M}
+      \pgfmathsetmacro{\IH}{\TH-2*\M}
+      \pgfmathsetmacro{\Hbody}{\IH-\Hh}
+
+      \pgfmathtruncatemacro{\NC}{int(\TW/\CS)}
+      \pgfmathtruncatemacro{\NR}{int(\Hbody/\CS)}
+      \pgfmathsetmacro{\OX}{(\TW-\NC*\CS)/2}
+      \pgfmathsetmacro{\OY}{(\Hbody-\NR*\CS)/2}
+
+      \drawheader
+
+      \foreach \row in {0,...,\the\numexpr\NR\relax}{
+        \pgfmathsetmacro{\Y}{-\Hh-\OY-\row*\CS}
+        \draw[cchinesegrid, line width=0.40pt]
+          (\OX,\Y) -- ({\OX+\NC*\CS},\Y);
+      }
+      \foreach \col in {0,...,\the\numexpr\NC\relax}{
+        \pgfmathsetmacro{\X}{\OX + \col*\CS}
+        \draw[cchinesegrid, line width=0.40pt]
+          (\X,{-\Hh-\OY}) -- (\X,{-\Hh-\OY-\NR*\CS});
+      }
+      \foreach \row in {0,...,\the\numexpr\NR-1\relax}{
+        \pgfmathsetmacro{\Ymid}{-\Hh-\OY-\row*\CS-\CS/2}
+        \draw[cchinesefaint, line width=0.28pt, dash pattern=on 1.8pt off 1.8pt]
+          (\OX,\Ymid) -- ({\OX+\NC*\CS},\Ymid);
+      }
+      \foreach \col in {0,...,\the\numexpr\NC-1\relax}{
+        \pgfmathsetmacro{\Xmid}{\OX + \col*\CS + \CS/2}
+        \draw[cchinesefaint, line width=0.28pt, dash pattern=on 1.8pt off 1.8pt]
+          (\Xmid,{-\Hh-\OY}) -- (\Xmid,{-\Hh-\OY-\NR*\CS});
+      }
+
+      \node[anchor=north east, font=\fontsize{6}{7}\selectfont, text=cgray!70]
+        at ({\TW-0.06},{-\Hh-0.04}) {田字格};
+
+      \draw[cgray!50, line width=0.22pt] (0,0) rectangle (\TW,{-\IH});
+    \end{scope}
+  \end{tikzpicture}%
+}

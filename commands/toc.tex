@@ -1,0 +1,53 @@
+\newcommand{\tocpage}{%
+  \thispagestyle{empty}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\textheight/1cm}
+
+    % Âncora do sumário
+    \node[inner sep=0pt] at (0,0) {\hypertarget{toc}{}};
+
+    % Fundo uniforme
+    \definecolor{meucreme}{HTML}{FFFFF0}
+    \fill[dark] (0,0) rectangle (\TW,{-\TH});
+
+    % Título
+    \node[anchor=north west,
+      font=\fontsize{40}{50}\selectfont\bfseries, text=crowA]
+    at (0.50,{-0.35}) {MATÉRIAS};
+
+    % Layout
+    \pgfmathsetmacro{\Ytop}{3}
+    \pgfmathsetmacro{\Rowh}{(\TH-\Ytop-0.2)/12}
+    \pgfmathsetmacro{\Circr}{0.9}
+    \pgfmathsetmacro{\BoxL}{5}
+    \pgfmathsetmacro{\BoxR}{\TW-1}
+    \pgfmathsetmacro{\CircX}{\BoxL+\Circr+0.50}
+    \pgfmathsetmacro{\BarX}{\CircX+\Circr-0.50}
+    \pgfmathsetmacro{\BarW}{\BoxR-\BarX-0.90}
+    \pgfmathsetmacro{\BarH}{\Rowh*0.50}
+
+    % Retângulo com borda dourada delimitando a área
+    \fill[crowA, rounded corners=10pt, line width=2pt]
+    (\BoxL,{-\Ytop}) rectangle ({\TW-1},{-\TH+1});
+
+    \foreach \n in {1,...,11}{
+        \pgfmathsetmacro{\YC}{-\Ytop - (\n-0.1)*\Rowh}
+
+        \hyperlink{sec\n}{%
+          \begin{scope}
+            \fill[crowB] (\CircX,\YC) circle (\Circr);
+            \node[font=\fontsize{20}{24}\selectfont\bfseries, text=crowC]
+            at (\CircX,\YC) {\ifnum\n<10 0\fi\n};
+          \end{scope}
+        }
+
+        % Barra horizontal uniforme
+        \fill[crowB, rounded corners=2pt]
+        ({\BarX},{\YC-\BarH/2}) rectangle ({\BarX+\BarW},{\YC+\BarH/2});
+
+      }
+
+  \end{tikzpicture}%
+}

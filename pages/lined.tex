@@ -1,0 +1,41 @@
+\newcommand{\linedpage}{%
+  \newpage\thispagestyle{notepage}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\contentheight/1cm}
+    \pgfmathsetmacro{\Hh}{0.72}
+    \pgfmathsetmacro{\Hbody}{\TH-\Hh}
+    \pgfmathsetmacro{\LS}{0.72}
+    \pgfmathtruncatemacro{\NL}{int(\Hbody/\LS)-1}
+
+    \pgfmathsetmacro{\M}{0.18} % margem escura
+
+    % Fundo escuro (margem) e painel branco interno
+    \fill[cdark] (0,0) rectangle (\TW,{-\TH});
+    \fill[white] (\M,{-\M}) rectangle ({\TW-\M},{-\TH+\M});
+
+    % Conteúdo deslocado para dentro da margem
+    \begin{scope}[shift={(\M,-\M)}, x=1cm, y=1cm]
+      \pgfmathsetmacro{\IW}{\TW-2*\M}
+      \pgfmathsetmacro{\IH}{\TH-2*\M}
+      \pgfmathsetmacro{\IHh}{0.72}
+      \pgfmathsetmacro{\IHbody}{\IH-\IHh}
+      \pgfmathtruncatemacro{\INL}{int(\IHbody/\LS)-1}
+
+      % Redefine \TW para o header.tex usar a largura interna
+      \pgfmathsetmacro{\TW}{\IW}
+      \drawheader
+
+      % Margem vermelha vertical
+      \draw[cred!40, line width=0.4pt] (1.70,{-\IHh}) -- (1.70,{-\IH});
+
+      % Linhas horizontais
+      \foreach \i in {1,...,\INL}{
+          \draw[cline, line width=0.28pt]
+          (0,{-\IHh-\i*\LS}) -- (\IW,{-\IHh-\i*\LS});
+        }
+
+    \end{scope}
+  \end{tikzpicture}%
+}

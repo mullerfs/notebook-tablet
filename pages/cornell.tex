@@ -1,0 +1,39 @@
+\newcommand{\cornellpage}{%
+  \newpage\thispagestyle{notepage}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\contentheight/1cm}
+    \pgfmathsetmacro{\M}{0.18}
+    \pgfmathsetmacro{\Hh}{0.72}
+    \pgfmathsetmacro{\LS}{0.72}
+
+    \fill[cdark] (0,0) rectangle (\TW,{-\TH});
+    \fill[white] (\M,{-\M}) rectangle ({\TW-\M},{-\TH+\M});
+
+    \begin{scope}[shift={(\M,-\M)}]
+      \pgfmathsetmacro{\TW}{\TW-2*\M}
+      \pgfmathsetmacro{\IH}{\TH-2*\M}
+      \pgfmathsetmacro{\Hbody}{\IH-\Hh}
+      \pgfmathsetmacro{\Wcue}{0.30*\TW}
+      \pgfmathtruncatemacro{\Nlines}{int(\Hbody/\LS)}
+
+      \drawheader
+
+      \foreach \i in {1,...,\Nlines}{
+        \draw[cline, line width=0.25pt]
+          (0,{-\Hh-\i*\LS}) -- (\TW,{-\Hh-\i*\LS});
+      }
+
+      \draw[cred, line width=0.6pt]
+        (\Wcue,{-\Hh}) -- (\Wcue,{-\IH});
+
+      \node[anchor=north west, font=\fontsize{6}{7}\selectfont\itshape, text=cgray]
+        at (0.08,{-\Hh-0.04}) {palavras-chave};
+      \node[anchor=north west, font=\fontsize{6}{7}\selectfont\itshape, text=cgray]
+        at ({\Wcue+0.08},{-\Hh-0.04}) {anotações};
+
+      \draw[cgray!50, line width=0.22pt] (0,0) rectangle (\TW,{-\IH});
+    \end{scope}
+  \end{tikzpicture}%
+}

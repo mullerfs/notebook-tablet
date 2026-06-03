@@ -1,0 +1,17 @@
+\newcommand{\drawheader}{%
+  \pgfmathsetmacro{\Hh}{0.72}%
+  \fill[cbg] (0,{-\Hh}) rectangle (\TW,0);%
+  \draw[cred, line width=0.4pt] (0,{-\Hh}) -- (\TW,{-\Hh});%
+  \node[
+    inner sep=2.5pt,
+    fill=cred!10,
+    rounded corners=2pt,
+    anchor=west,
+    font=\fontsize{6.5}{7}\selectfont,
+    text=cred
+  ] at (0.12,{-\Hh/2}) {\hyperlink{toc}{$\leftarrow$ Sumário}};%
+  \node[anchor=west, font=\fontsize{7}{8}\selectfont\bfseries, text=cred]
+  at (2.10,{-\Hh/2}) {Tópico:};%
+  \node[anchor=west, font=\fontsize{7}{8}\selectfont\bfseries, text=cdark]
+  at ({0.58*\TW},{-\Hh/2}) {Data:};%
+}

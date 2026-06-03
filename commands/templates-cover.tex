@@ -1,0 +1,41 @@
+\newcommand{\templatescover}{%
+  \newpage\thispagestyle{empty}%
+  \hypertarget{sec11}{}%
+  \addcontentsline{toc}{section}{Seção 11}%
+  \vspace*{-\headheight}\vspace*{-\headsep}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\textheight/1cm}
+    \pgfmathsetmacro{\R}{10}
+    \pgfmathsetmacro{\Pad}{2}
+
+    % Fundo escuro
+    \fill[cdark] (0,0) rectangle (\TW,{-\TH});
+
+    % Painel claro com canto inferior direito arredondado
+    \fill[crowB]
+    ({\Pad}, {-\Pad})
+    -- ({\TW-\Pad}, {-\Pad})
+    -- ({\TW-\Pad}, {-\TH+\Pad+\R})
+    arc (0:-90:\R)
+      -- ({\Pad}, {-\TH+\Pad})
+    -- cycle;
+
+    % Número e título
+    \node[
+      font=\fontsize{90}{90}\selectfont\bfseries,
+      text=cgold
+    ] at ({\TW/2}, {-\TH*0.22}) {Modelos};
+
+
+    % Link para o sumário
+    \node[
+      anchor=south west,
+      font=\normalsize,
+      text=cgold!70!ctitle
+    ] at ({\Pad+0.5}, {-\TH+\Pad+0.5})
+    {\hyperlink{toc}{$\leftarrow$ \, Sumário}};
+
+  \end{tikzpicture}%
+}

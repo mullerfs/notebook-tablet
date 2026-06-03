@@ -1,0 +1,20 @@
+\newcommand{\blankpage}{%
+  \newpage\thispagestyle{notepage}%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \pgfmathsetmacro{\TW}{\textwidth/1cm}
+    \pgfmathsetmacro{\TH}{\contentheight/1cm}
+    \pgfmathsetmacro{\M}{0.18}
+
+    \fill[cdark] (0,0) rectangle (\TW,{-\TH});
+    \fill[white] (\M,{-\M}) rectangle ({\TW-\M},{-\TH+\M});
+
+    \begin{scope}[shift={(\M,-\M)}]
+      \pgfmathsetmacro{\TW}{\TW-2*\M}
+      \pgfmathsetmacro{\IH}{\TH-2*\M}
+
+      \drawheader
+      \draw[cgray!50, line width=0.22pt] (0,0) rectangle (\TW,{-\IH});
+    \end{scope}
+  \end{tikzpicture}%
+}

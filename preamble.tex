@@ -1,0 +1,81 @@
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\usepackage[brazilian]{babel}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{anyfontsize}
+\usepackage{lmodern}
+\usepackage{pgffor}
+
+\usetikzlibrary{calc}
+
+\geometry{
+  a4paper,
+  top=0cm, bottom=0cm,
+  left=0cm, right=0cm,
+  headheight=9pt, headsep=3pt, footskip=5pt
+}
+
+\newlength{\contentheight}
+\AtBeginDocument{%
+  \setlength{\contentheight}{\dimexpr\textheight-\headheight-\headsep\relax}%
+}
+
+\definecolor{cred}{RGB}{179,27,27}
+\definecolor{cgray}{RGB}{210,210,210}
+\definecolor{cbg}{RGB}{250,250,250}
+\definecolor{cdark}{HTML}{1E2336}
+\definecolor{cblue}{RGB}{25,70,150}
+\definecolor{cline}{RGB}{195,195,195}
+\definecolor{cchinesefaint}{RGB}{235,210,210}
+\definecolor{cchinesegrid}{RGB}{175,155,155}
+\definecolor{cgold}{HTML}{C8A96E}
+\definecolor{ctitle}{RGB}{35,30,25}
+
+\definecolor{dark}{HTML}{1E2336} % #1E2336
+\definecolor{crowA}{HTML}{EDE3D5} % #EDE3D5
+\definecolor{crowB}{HTML}{F5EFE6} % #F5EFE6
+\definecolor{ccream}{HTML}{ffffea} % #ffffea
+\definecolor{crowC}{HTML}{8B7355} % #8B7355
+
+\definecolor{ca1}{HTML}{c7522a} % #c7522a
+\definecolor{ca2}{HTML}{e5c185} % #e5c185
+\definecolor{ca3}{HTML}{fbf2c4} % #fbf2c4, 
+\definecolor{ca4}{HTML}{74a892} % #74a892
+\definecolor{ca5}{HTML}{008585} % #008585.
+
+\definecolor{cb1}{HTML}{fb7b77} % #fb7b77
+\definecolor{cb2}{HTML}{fdc170} % #fdc170
+\definecolor{cb3}{HTML}{f3f87f} % #f3f87f
+\definecolor{cb4}{HTML}{98f786} % #98f786
+\definecolor{cb5}{HTML}{69ebfc} % #69ebfc
+\definecolor{cb6}{HTML}{6d9efc} % #6d9efc
+\definecolor{cb7}{HTML}{937df8} % #937df8
+\definecolor{cb8}{HTML}{f78ef0} % #f78ef0
+
+\definecolor{cc1}{HTML}{c7522a} % #c7522a
+\definecolor{cc2}{HTML}{e5c185} % #e5c185
+\definecolor{cc3}{HTML}{f0daa5} % #f0daa5
+\definecolor{cc4}{HTML}{fbf2c4} % #fbf2c4
+\definecolor{cc5}{HTML}{b8cdab} % #b8cdab
+\definecolor{cc6}{HTML}{74a892} % #74a892
+\definecolor{cc7}{HTML}{008585} % #008585
+\definecolor{cc8}{HTML}{004343} % #004343
+\hypersetup{
+  colorlinks=true, linkcolor=cblue,
+  pdfauthor={Müller Fernandes},
+  pdftitle={Notebook de Estudos},
+  bookmarksnumbered=true
+}
+
+\fancypagestyle{notepage}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyhead[R]{\tiny\textcolor{cgray}{\thepage}}
+}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{empty}
